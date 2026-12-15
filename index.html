@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Jorge Warren Villa — runner, gamer, streamer. Move fast. Think further. Keep going.">
+  <title>Jorge Warren Villa</title>
+
+  <script>
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem("jorge-theme-v2"); } catch (e) {}
+      const dark = saved === "dark"; // always opens in light pink unless dark was chosen with the toggle
+      document.documentElement.classList.toggle("dark", dark);
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a class="brand" href="#top">Jorge!</a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#film">Film</a>
+      <a href="#outside">Hobbies</a>
+      <a href="#game">Game</a>
+      <a href="#connect">Say hi</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg>
+      </button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="hero-text">
+        <p class="hello">Hi, I'm</p>
+        <h1 class="name">Jorge Warren Villa</h1>
+        <ul class="motto" aria-label="My motto">
+          <li class="tag tag-yellow">Move fast.</li>
+          <li class="tag tag-blue">Think further.</li>
+          <li class="tag tag-pink">Keep going.</li>
+        </ul>
+        <p class="intro">I run marathons, play and stream PC games, and bring the same quick thinking to everything else I do.</p>
+        <div class="actions">
+          <a class="btn btn-ink" href="#film">Watch the film</a>
+          <a class="btn btn-white" href="#connect">Say hi</a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="portrait-card">
+          <img src="assets/jorge-portrait-web.png" alt="Jorge Warren Villa in a black suit and tie, smiling" width="830" height="1200">
+        </div>
+        <p class="bubble" aria-hidden="true">Let's go!</p>
+        <svg class="doodle doodle-star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l4.6 10.6L36 15l-8.6 7.6L30 34l-10-6-10 6 2.6-11.4L4 15l11.4-1.4Z"/></svg>
+        <svg class="doodle doodle-zig" viewBox="0 0 60 20" aria-hidden="true"><path d="M2 14l10-9 10 9 10-9 10 9 10-9 6 6"/></svg>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+      <div class="card about-card">
+        <h2>About me</h2>
+        <p class="lead">I'm highly adaptive and strategy-driven. I thrive where quick decisions, discipline, and teamwork decide the outcome.</p>
+        <p>The fast decision-making of mobile gaming and the collective intensity of competitive basketball shaped how I work: I balance strategic thinking, adaptability, and execution. Whether I'm working alone or with a team, I stay focused under pressure, learn quickly, and change my approach when things change.</p>
+        <ul class="strengths" aria-label="Strengths">
+          <li>Decision making</li>
+          <li>Goal orientation</li>
+          <li>Problem solving</li>
+        </ul>
+      </div>
+
+      <div class="snaps" aria-label="Photos of Jorge">
+        <figure class="snap snap-1">
+          <img src="assets/photo-sea.jpg" alt="Jorge on a beach under a clear blue sky" loading="lazy" width="1050" height="1400">
+          <figcaption>By the sea</figcaption>
+        </figure>
+        <figure class="snap snap-2">
+          <img src="assets/photo-stream.jpg" alt="Jorge live on a stream, seen on a monitor" loading="lazy" width="1050" height="1400">
+          <figcaption>On stream</figcaption>
+        </figure>
+        <figure class="snap snap-3">
+          <img src="assets/photo-trail.jpg" alt="Jorge on a wooden boardwalk trail in a park" loading="lazy" width="1050" height="1400">
+          <figcaption>On the trail</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Film: plays inside a cartoon TV -->
+    <section class="film" id="film">
+      <div class="film-head">
+        <h2>Now showing: Simpleng Buhay</h2>
+        <p>A short film about an ordinary day, from the 6:30 alarm to the walk home. In Filipino, with subtitles. 2 min 36 s.</p>
+      </div>
+
+      <div class="tv">
+        <span class="antenna antenna-l" aria-hidden="true"></span>
+        <span class="antenna antenna-r" aria-hidden="true"></span>
+        <div class="tv-body">
+          <div class="screen player" data-player>
+            <video id="film-video" preload="metadata" playsinline poster="assets/film-poster.jpg">
+              <source src="assets/simpleng-buhay.mp4" type="video/mp4">
+              Your browser can't play this video. <a href="assets/simpleng-buhay.mp4">Download it instead.</a>
+            </video>
+            <button class="play" type="button" aria-label="Play Simpleng Buhay">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5Z"/></svg>
+              Play
+            </button>
+          </div>
+          <div class="tv-panel" aria-hidden="true"><i></i><i></i><b></b><b></b><b></b></div>
+        </div>
+        <span class="leg leg-l" aria-hidden="true"></span>
+        <span class="leg leg-r" aria-hidden="true"></span>
+      </div>
+
+      <div class="scenes" aria-label="Jump to a scene">
+        <button type="button" data-seek="5"><img src="assets/film-still-1.jpg" alt="" loading="lazy"><span>Morning, 0:05</span></button>
+        <button type="button" data-seek="60"><img src="assets/film-still-2.jpg" alt="" loading="lazy"><span>The store, 1:00</span></button>
+        <button type="button" data-seek="150"><img src="assets/film-still-3.jpg" alt="" loading="lazy"><span>Rooftops, 2:30</span></button>
+      </div>
+    </section>
+
+    <!-- Hobbies -->
+    <section class="outside" id="outside">
+      <h2>When I'm not working</h2>
+      <div class="hobbies">
+        <article class="card hobby hobby-yellow">
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="36" r="20"/><path d="M32 36V24M26 8h12M32 8v8M48 18l4-4"/></svg>
+          <h3>Marathon running</h3>
+          <p>Endurance, discipline, and consistency — one kilometre at a time.</p>
+        </article>
+        <article class="card hobby hobby-blue">
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 22h36a10 10 0 0 1 10 10v6a8 8 0 0 1-14 5l-4-5H22l-4 5a8 8 0 0 1-14-5v-6a10 10 0 0 1 10-10Z"/><path d="M18 30v8M14 34h8"/><circle cx="44" cy="31" r="2.5" class="dot"/><circle cx="50" cy="37" r="2.5" class="dot"/></svg>
+          <h3>PC gaming</h3>
+          <p>Strategy, reaction time, and solving problems under pressure.</p>
+        </article>
+        <article class="card hobby hobby-pink">
+          <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="24" y="6" width="16" height="30" rx="8"/><path d="M16 30a16 16 0 0 0 32 0M32 46v10M22 56h20"/></svg>
+          <h3>Streaming</h3>
+          <p>Talking with people, entertaining, and building a community.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mini game -->
+    <section class="game" id="game">
+      <div class="game-head">
+        <h2>Fight the Lag Boss</h2>
+        <p>Every gamer's worst enemy. Win two out of three rounds to beat it.</p>
+      </div>
+
+      <div class="game-wrap card">
+        <canvas id="fight" tabindex="0" aria-label="Fighting game: Jorge versus the Lag Boss. Move with A and D or the arrow keys, jump with W, punch with J, kick with K, block with L."></canvas>
+        <div class="game-overlay">
+          <p class="go-title">Jorge vs. Lag Boss</p>
+          <p class="go-text">Best of 3 rounds. Watch out — it lags right up to you.</p>
+          <button class="btn btn-ink big go-start" type="button">Start fight</button>
+        </div>
+      </div>
+
+      <div class="pad" aria-label="Touch controls">
+        <div class="pad-move">
+          <button type="button" data-pad="left" aria-label="Move left">◀</button>
+          <button type="button" data-pad="jump" aria-label="Jump">▲</button>
+          <button type="button" data-pad="right" aria-label="Move right">▶</button>
+        </div>
+        <div class="pad-act">
+          <button type="button" data-pad="punch" class="pad-punch">Punch</button>
+          <button type="button" data-pad="kick" class="pad-kick">Kick</button>
+          <button type="button" data-pad="block" class="pad-block">Block</button>
+        </div>
+      </div>
+
+      <div class="game-foot">
+        <p class="keys"><kbd>A</kbd> <kbd>D</kbd> move &nbsp; <kbd>W</kbd> jump &nbsp; <kbd>J</kbd> punch &nbsp; <kbd>K</kbd> kick &nbsp; <kbd>L</kbd> block <span class="keys-alt">(arrow keys work too)</span></p>
+        <button class="game-sound" type="button" aria-pressed="false">Sound: on</button>
+      </div>
+    </section>
+
+    <!-- Connect -->
+    <section class="connect" id="connect">
+      <div class="card connect-card">
+        <h2>Let's make something move!</h2>
+        <p>Find me on Instagram, or send an email to start a conversation.</p>
+        <div class="actions">
+          <a class="btn btn-ink big" href="https://instagram.com/jorgie.wrrn" target="_blank" rel="noopener noreferrer">@jorgie.wrrn on Instagram</a>
+          <!-- Check this email address is real before publishing -->
+          <a class="btn btn-white big" href="mailto:jorge@jorgiewarrenvilla.com">Email me</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Jorge Warren Villa, <span id="year">2026</span></span>
+    <span class="footer-motto">Keep going!</span>
+    <a href="#top">Back to top</a>
+  </footer>
+</body>
+</html>
